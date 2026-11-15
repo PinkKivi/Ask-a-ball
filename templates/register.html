@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Спроси у шара{% endblock %}
+{% block content %}
+
+<h1>Регистрация</h1>
+
+{% if error %}<div class="error-text">{{ error }}</div>{% endif %}
+
+<form method="POST" action="{{ url_for('register') }}">
+    <div class="input-group">
+        <input type="text" name="username" placeholder="Имя пользователя (3–32 символа)"
+               value="{{ username }}" required autofocus>
+        <input type="password" name="password" placeholder="Пароль (минимум 6 символов)" required>
+        <input type="password" name="password2" placeholder="Повторите пароль" required>
+        <button type="submit">Создать аккаунт</button>
+    </div>
+</form>
+
+<p class="muted">
+    Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+</p>
+
+{% endblock %}

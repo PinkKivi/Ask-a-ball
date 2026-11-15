@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}История — Спроси у шара{% endblock %}
+{% block content %}
+
+<div class="history-header">
+    <h1>История запросов</h1>
+    {% if questions %}
+    <form method="POST" action="{{ url_for('clear_history') }}"
+          onsubmit="return confirm('Удалить всю историю?')">
+        <button type="submit" class="btn-danger">Очистить всё</button>
+    </form>
+    {% endif %}
+</div>
+
+{% if not questions %}
+    <p class="muted">У вас пока нет запросов. <a href="{{ url_for('index') }}">Задать первый вопрос</a></p>
+{% else %}
+    <ul class="history-list">
+        {% for q in questions %}
+        <li class="history-item">
+            <div class="history-question">{{ q.text }}</div>
+            <div class="history-answer">{{ q.answer }}</div>
+            <div class="history-meta">
+                <span class="muted">{{ q.created_at.strftime("%d.%m.%Y %H:%M") }}</span>
+                <form method="POST"
+                      action="{{ url_for('delete_question', qid=q.id) }}"
+                      onsubmit="return confirm('Удалить этот запрос?')">
+                    <button type="submit" class="btn-danger small">Удалить</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,176 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Верхняя панель */
+.topbar {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #222;
+}
+
+.logo { color: #fff; text-decoration: none; font-size: 1.1rem; }
+.topbar nav { display: flex; gap: 15px; align-items: center; }
+.topbar .link { color: #ccc; text-decoration: none; font-size: 0.9rem; }
+.topbar .link:hover { color: #fff; text-decoration: underline; }
+.user-name { color: #ffd700; font-weight: bold; font-size: 0.9rem; }
+
+/* Контейнер */
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+/* Блок ответа */
+.response-box {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background-color: #111;
+}
+
+.response-text { font-size: 1.5rem; font-weight: 300; }
+.welcome-text { color: #888; font-style: italic; font-size: 1rem; }
+.error-text { color: #ff6b6b; font-style: italic; font-size: 1rem; }
+
+/* Поля */
+.input-group { margin-bottom: 1rem; }
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #111;
+    color: #fff;
+    margin-bottom: 0.8rem;
+}
+
+input:focus { outline: none; border-color: #666; }
+
+button, .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+}
+
+button:hover, .btn:hover { background-color: #e6e6e6; }
+
+.btn-danger {
+    background-color: #c0392b;
+    color: #fff;
+    width: auto;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn-danger:hover { background-color: #e74c3c; }
+.btn-danger.small { padding: 5px 10px; font-size: 0.8rem; }
+
+/* Вспомогательное */
+.muted { color: #888; font-size: 0.9rem; margin-top: 10px; }
+.muted a { color: #ffd700; text-decoration: none; }
+.muted a:hover { text-decoration: underline; }
+
+.auth-hint {
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: #0a0a0a;
+}
+.auth-hint p { margin-bottom: 10px; color: #bbb; }
+
+/* Flash */
+.flash-wrap {
+    max-width: 500px;
+    margin: 0 auto 15px;
+}
+.flash {
+    background-color: #1a3a1a;
+    color: #7ee787;
+    border: 1px solid #2ecc71;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* История */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.history-header h1 { margin: 0; font-size: 1.6rem; }
+
+.history-list { list-style: none; }
+
+.history-item {
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background-color: #0d0d0d;
+    text-align: left;
+}
+
+.history-question {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #fff;
+    word-break: break-word;
+}
+.history-question::before { content: "❓ "; }
+
+.history-answer {
+    font-size: 0.95rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.history-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}

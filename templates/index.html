@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Спроси у шара{% endblock %}
+{% block content %}
+
+<h1>Спроси у шара</h1>
+
+<div class="response-box">
+    {% if answer %}
+        <div class="response-text">{{ answer }}</div>
+    {% elif error %}
+        <div class="response-text error-text">{{ error }}</div>
+    {% else %}
+        <div class="response-text welcome-text">Задайте свой вопрос и получите ответ от судьбы</div>
+    {% endif %}
+</div>
+
+{% if current_user.is_authenticated %}
+<form method="POST" action="{{ url_for('index') }}">
+    <div class="input-group">
+        <input type="text" name="question" placeholder="Введите ваш вопрос..."
+               maxlength="200" value="{{ question }}" autofocus>
+        <button type="submit">Получить ответ</button>
+    </div>
+</form>
+{% else %}
+<div class="auth-hint">
+    <p>Чтобы задать вопрос и сохранить его в истории, войдите в аккаунт.</p>
+    <p>
+        <a class="btn" href="{{ url_for('login') }}">Войти</a>
+        <a class="btn" href="{{ url_for('register') }}">Регистрация</a>
+    </p>
+</div>
+{% endif %}
+
+{% endblock %}

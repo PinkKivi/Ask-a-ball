@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Вход — Спроси у шара{% endblock %}
+{% block content %}
+
+<h1>Вход</h1>
+
+{% if error %}<div class="error-text">{{ error }}</div>{% endif %}
+
+<form method="POST" action="{{ url_for('login') }}">
+    <div class="input-group">
+        <input type="text" name="username" placeholder="Имя пользователя"
+               value="{{ username }}" required autofocus>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+    </div>
+</form>
+
+<p class="muted">
+    Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрируйтесь</a>
+</p>
+
+{% endblock %}
