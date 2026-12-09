@@ -1,9 +1,9 @@
 from datetime import datetime
-from flask_sqlalchemy import SQLAlchemy
+
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 
-db = SQLAlchemy()
+from config import app, db, login_manager
 
 
 class User(UserMixin, db.Model):
@@ -33,3 +33,12 @@ class Question(db.Model):
     answer = db.Column(db.String(200), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+
+
+with app.app_context():
+    db.create_all()
+
+
+@login_manager.user_loader
+def load_user(user_id: str):
+    return db.session.get(User, int(user_id))
