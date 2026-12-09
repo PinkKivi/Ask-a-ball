@@ -40,4 +40,4 @@ Ask-a-ball/
 
 Открыть http://127.0.0.1:5000
 
-Ссылка на репозиторий 
+Ссылка на репозиторий https://github.com/PinkKivi/Ask-a-ball
